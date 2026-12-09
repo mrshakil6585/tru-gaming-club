@@ -1,0 +1,157 @@
+/* TRU Gaming Club - custom theme on top of Bootstrap 5 */
+
+:root {
+    --tru-navy: #00263e;
+    --tru-deep: #005f73;
+    --tru-teal: #00b0b9;
+    --tru-gold: #ffc72c;
+    --tru-grad: linear-gradient(135deg, #00263e 0%, #005f73 55%, #00b0b9 100%);
+}
+
+/* Bootstrap sizes everything in rem, so raising the base size scales the whole site */
+html { font-size: 18px; }
+
+/* page background: soft teal + gold glows instead of plain white */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 8% 0%, rgba(0, 176, 185, .22), transparent 38%),
+        radial-gradient(circle at 95% 15%, rgba(255, 199, 44, .18), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(0, 95, 115, .12), transparent 45%),
+        #eef3f8;
+    background-attachment: fixed;
+}
+main { flex: 1; }
+
+/* ---------- navbar ---------- */
+.navbar-tru {
+    background: linear-gradient(90deg, var(--tru-navy), var(--tru-deep));
+    box-shadow: 0 4px 20px rgba(0, 38, 62, .25);
+}
+.navbar-tru .nav-link { border-radius: .6rem; padding: .45rem .9rem !important; }
+.navbar-tru .nav-link.active,
+.navbar-tru .nav-link:hover { background: rgba(255, 255, 255, .14); }
+.navbar-tru .nav-link.active { box-shadow: inset 0 -3px 0 var(--tru-gold); }
+.brand-icon { color: var(--tru-gold); }
+
+/* ---------- buttons ---------- */
+.btn-tru {
+    background: var(--tru-grad);
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(0, 176, 185, .35);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-tru:hover, .btn-tru:focus {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(0, 176, 185, .45);
+}
+
+/* ---------- cards ---------- */
+.card {
+    border: 0;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, .92);
+}
+.card-header:first-child { border-radius: 1rem 1rem 0 0; }
+.shadow-soft { box-shadow: 0 8px 28px rgba(0, 38, 62, .10); }
+
+/* welcome banner with decorative circles */
+.hero-card {
+    background: var(--tru-grad);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.hero-card::before,
+.hero-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    pointer-events: none;
+}
+.hero-card::before { width: 260px; height: 260px; right: -60px; top: -110px; }
+.hero-card::after  { width: 160px; height: 160px; right: 160px; bottom: -90px; background: rgba(255, 199, 44, .15); }
+.hero-card .card-body { position: relative; z-index: 1; }
+
+/* stat cards: coloured top edge + lift on hover */
+.stat-card {
+    border-top: 4px solid var(--tru-teal);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.row > div:nth-child(2) > .stat-card { border-top-color: #198754; }
+.row > div:nth-child(3) > .stat-card { border-top-color: #0dcaf0; }
+.row > div:nth-child(4) > .stat-card { border-top-color: var(--tru-gold); }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 38, 62, .16); }
+.stat-icon {
+    width: 3.2rem; height: 3.2rem;
+    border-radius: .9rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* list rows highlight on hover */
+.list-group-item { background: transparent; transition: background .15s ease; }
+.list-group-item:hover { background: rgba(0, 176, 185, .06); }
+
+/* ---------- tables ---------- */
+.table thead th {
+    background: var(--tru-navy);
+    color: #fff;
+    font-weight: 600;
+    border: 0;
+}
+.table-responsive.card { overflow: hidden; }
+
+/* ---------- forms ---------- */
+.form-control:focus, .form-select:focus {
+    border-color: var(--tru-teal);
+    box-shadow: 0 0 0 .2rem rgba(0, 176, 185, .25);
+}
+
+/* ---------- login / sign-up ---------- */
+.auth-card {
+    max-width: 980px;
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+.auth-brand {
+    background: var(--tru-grad);
+    color: #fff;
+    position: relative;
+}
+.auth-brand li { margin-bottom: .6rem; }
+.auth-brand i { color: var(--tru-gold); }
+
+footer { color: #5b6b7a; }
+
+/* ---------- event cards on the dashboard ---------- */
+.event-card { transition: transform .15s ease, box-shadow .15s ease; }
+.event-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 38, 62, .16); }
+
+.date-tile {
+    min-width: 3.6rem;
+    height: 4rem;
+    border-radius: .9rem;
+    background: var(--tru-grad);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    box-shadow: 0 6px 14px rgba(0, 95, 115, .3);
+}
+.date-tile .month { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+.date-tile .day { font-size: 1.5rem; font-weight: 700; }
+
+.event-title { font-weight: 700; color: var(--tru-navy); text-decoration: none; }
+.event-title:hover { color: var(--tru-teal); }
+.game-badge { background: rgba(0, 176, 185, .12); color: var(--tru-deep); font-weight: 600; }
+.bg-tru { background: var(--tru-grad) !important; }
+.min-w-0 { min-width: 0; }

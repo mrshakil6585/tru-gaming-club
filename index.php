@@ -52,33 +52,55 @@ $page_title = 'Login';
 include 'includes/header.php';
 ?>
 
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-4">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h4 mb-3 text-center">Member Login</h1>
+<div class="card auth-card shadow-soft mx-auto my-lg-4">
+    <div class="row g-0">
+        <!-- left side: club info (hidden on small screens) -->
+        <div class="col-lg-6 auth-brand d-none d-lg-flex flex-column justify-content-center p-5">
+            <i class="bi bi-controller display-4 mb-3"></i>
+            <h1 class="h2 fw-bold">Welcome to the TRU Gaming Club</h1>
+            <p class="opacity-75 mb-4">Tournaments, game nights and a community of players right here on campus.</p>
+            <ul class="list-unstyled mb-0">
+                <li><i class="bi bi-trophy-fill me-2"></i>Sign up for tournaments in one click</li>
+                <li><i class="bi bi-people-fill me-2"></i>See who else is playing</li>
+                <li><i class="bi bi-calendar-check-fill me-2"></i>Keep track of your upcoming events</li>
+            </ul>
+        </div>
 
-                <?php if ($error): ?>
-                    <div class="alert alert-danger py-2"><?= e($error) ?></div>
-                <?php endif; ?>
+        <!-- right side: login form -->
+        <div class="col-lg-6 bg-white p-4 p-md-5">
+            <h2 class="h3 fw-bold mb-1">Log in</h2>
+            <p class="text-muted mb-4">Members and admins use the same login.</p>
 
-                <form method="post" novalidate>
-                    <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
+            <?php if ($error): ?>
+                <div class="alert alert-danger py-2"><i class="bi bi-exclamation-circle me-1"></i><?= e($error) ?></div>
+            <?php endif; ?>
 
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
+            <form method="post" novalidate>
+                <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
                         <input type="text" class="form-control" id="username" name="username"
                                value="<?= e($username) ?>" required autofocus>
                     </div>
+                </div>
 
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
                         <input type="password" class="form-control" id="password" name="password" required>
                     </div>
+                </div>
 
-                    <button type="submit" class="btn btn-primary w-100">Log In</button>
-                </form>
-            </div>
+                <button type="submit" class="btn btn-tru w-100 py-2">Log In</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0">
+                New to the club? <a href="signup.php" class="fw-semibold">Create an account</a>
+            </p>
         </div>
     </div>
 </div>
