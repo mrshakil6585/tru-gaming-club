@@ -8,6 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page_title ?? 'TRU Gaming Club') ?> | TRU Gaming Club</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Bootstrap sizes everything in rem, so raising the base size scales the whole site */
+        html { font-size: 18px; }
+    </style>
 </head>
 <body class="bg-light">
 
