@@ -13,7 +13,7 @@
     </div>
 <?php endif; ?>
 
-<form method="post" class="card shadow-sm">
+<form method="post" class="card shadow-soft">
     <div class="card-body">
         <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
 
@@ -22,14 +22,14 @@
             <div class="col-md-4">
                 <label class="form-label" for="username">Username</label>
                 <input class="form-control" id="username" name="username" value="<?= e($m['username']) ?>"
-                       required pattern="[A-Za-z0-9_]{3,30}">
+                       required pattern="[A-Za-z0-9_]{3,30}" placeholder="e.g. jsmith">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="password">
                     Password <?= $is_new ? '' : '<span class="text-muted small">(leave blank to keep current)</span>' ?>
                 </label>
                 <input type="password" class="form-control" id="password" name="password"
-                       minlength="8" <?= $is_new ? 'required' : '' ?>>
+                       minlength="8" <?= $is_new ? 'required' : '' ?> placeholder="At least 8 characters">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="role">Role</label>
@@ -44,24 +44,28 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label" for="real_name">Real name</label>
-                <input class="form-control" id="real_name" name="real_name" value="<?= e($m['real_name']) ?>" required maxlength="100">
+                <input class="form-control" id="real_name" name="real_name" value="<?= e($m['real_name']) ?>"
+                       required maxlength="100" placeholder="e.g. Jane Smith">
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="gamertag">Gamertag</label>
-                <input class="form-control" id="gamertag" name="gamertag" value="<?= e($m['gamertag']) ?>" required maxlength="50">
+                <input class="form-control" id="gamertag" name="gamertag" value="<?= e($m['gamertag']) ?>"
+                       required maxlength="50" placeholder="e.g. ShadowSniper99">
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="email">Email</label>
-                <input type="email" class="form-control" id="email" name="email" value="<?= e($m['email']) ?>" required maxlength="120">
+                <input type="email" class="form-control" id="email" name="email" value="<?= e($m['email']) ?>"
+                       required maxlength="120" placeholder="e.g. jsmith@mytru.ca">
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="program">Program</label>
-                <input class="form-control" id="program" name="program" value="<?= e($m['program']) ?>" required maxlength="100"
-                       placeholder="e.g. Computing Science">
+                <input class="form-control" id="program" name="program" value="<?= e($m['program']) ?>"
+                       required maxlength="100" placeholder="e.g. Computing Science">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="favorite_game">Favourite game</label>
-                <input class="form-control" id="favorite_game" name="favorite_game" value="<?= e($m['favorite_game']) ?>" required maxlength="30">
+                <input class="form-control" id="favorite_game" name="favorite_game" value="<?= e($m['favorite_game']) ?>"
+                       required maxlength="30" placeholder="e.g. Valorant">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="gaming_platform">Gaming platform</label>
@@ -78,7 +82,7 @@
         </div>
     </div>
     <div class="card-footer d-flex gap-2">
-        <button type="submit" class="btn btn-primary"><?= $is_new ? 'Add Member' : 'Save Changes' ?></button>
+        <button type="submit" class="btn btn-tru"><?= $is_new ? 'Add Member' : 'Save Changes' ?></button>
         <a href="index.php" class="btn btn-outline-secondary">Cancel</a>
     </div>
 </form>

@@ -26,7 +26,7 @@
             <div class="col-md-6">
                 <label class="form-label" for="game_title">Game</label>
                 <input class="form-control" id="game_title" name="game_title" value="<?= e($ev['game_title']) ?>"
-                       required maxlength="30">
+                       required maxlength="30"  placeholder="e.g. Valorant">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="event_date">Date &amp; time</label>
@@ -46,7 +46,7 @@
         </div>
     </div>
     <div class="card-footer d-flex gap-2">
-        <button type="submit" class="btn btn-primary"><?= $is_new ? 'Create Event' : 'Save Changes' ?></button>
+        <button type="submit" class="btn btn-tru"><?= $is_new ? 'Create Event' : 'Save Changes' ?></button>
         <a href="index.php" class="btn btn-outline-secondary">Cancel</a>
     </div>
 </form>

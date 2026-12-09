@@ -155,3 +155,29 @@ footer { color: #5b6b7a; }
 .game-badge { background: rgba(0, 176, 185, .12); color: var(--tru-deep); font-weight: 600; }
 .bg-tru { background: var(--tru-grad) !important; }
 .min-w-0 { min-width: 0; }
+
+/* past events look faded */
+.event-past { opacity: .6; }
+.event-past .date-tile { background: #6c757d; box-shadow: none; }
+
+/* ---------- members page ---------- */
+.avatar {
+    width: 2.6rem; height: 2.6rem;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
+}
+.members-table td { padding-top: .9rem; padding-bottom: .9rem; }
+
+/* platform badges */
+.plat-badge { font-weight: 600; padding: .45em .7em; }
+.plat-pc     { background: #e9ecef; color: #343a40; }
+.plat-ps     { background: #e1ecfb; color: #0050a0; }
+.plat-xbox   { background: #e3f4e3; color: #107c10; }
+.plat-switch { background: #fde4e6; color: #c8102e; }
+.plat-mobile { background: #efe6fb; color: #6f42c1; }
+.plat-other  { background: #fff4d6; color: #8a6100; }

@@ -30,7 +30,15 @@ $page_title = 'My Profile';
 include 'includes/header.php';
 ?>
 
-<h1 class="h3 mb-4">My Profile</h1>
+<div class="card hero-card shadow-soft mb-4">
+    <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="h3 fw-bold mb-1"><i class="bi bi-person-circle me-2"></i>My Profile</h1>
+            <p class="mb-0 opacity-75">Your club details and the events you've signed up for.</p>
+        </div>
+        <a href="profile_edit.php" class="btn btn-light fw-semibold"><i class="bi bi-pencil-square me-1"></i>Edit Profile</a>
+    </div>
+</div>
 
 <div class="row g-4">
     <div class="col-lg-5">
