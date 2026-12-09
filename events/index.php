@@ -43,4 +43,28 @@ include '../includes/header.php';
     </table>
 </div>
 
+<script>
+// live search (AJAX): ask search.php for matching rows while the user types,
+// then swap them into the table without reloading the page
+const searchBox = document.getElementById('eventSearch');
+const eventRows = document.getElementById('eventRows');
+let searchTimer;
+
+searchBox.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    // wait until the user stops typing for 300ms so we don't send a request on every key
+    searchTimer = setTimeout(async () => {
+        try {
+            const response = await fetch('search.php?q=' + encodeURIComponent(searchBox.value));
+            if (!response.ok) {
+                throw new Error('Server returned ' + response.status);
+            }
+            eventRows.innerHTML = await response.text();
+        } catch (err) {
+            console.error('Live search failed:', err);
+        }
+    }, 300);
+});
+</script>
+
 <?php include '../includes/footer.php'; ?>
