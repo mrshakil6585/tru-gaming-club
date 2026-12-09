@@ -3,11 +3,12 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:8889
--- Generation Time: Dec 09, 2026 at 03:09 PM
+-- Generation Time: Dec 09, 2026 at 03:10 PM
 -- Server version: 8.0.46
 -- PHP Version: 8.3.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET FOREIGN_KEY_CHECKS = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -20,6 +21,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `tru_gaming`
 --
+CREATE DATABASE IF NOT EXISTS `tru_gaming` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `tru_gaming`;
 
 -- --------------------------------------------------------
 
@@ -27,6 +30,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `events`
 --
 
+DROP TABLE IF EXISTS `events`;
 CREATE TABLE `events` (
   `event_id` int UNSIGNED NOT NULL,
   `event_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -53,6 +57,7 @@ INSERT INTO `events` (`event_id`, `event_name`, `game_title`, `event_date`, `loc
 -- Table structure for table `members`
 --
 
+DROP TABLE IF EXISTS `members`;
 CREATE TABLE `members` (
   `member_id` int UNSIGNED NOT NULL,
   `user_id` int UNSIGNED NOT NULL,
@@ -82,6 +87,7 @@ INSERT INTO `members` (`member_id`, `user_id`, `real_name`, `gamertag`, `email`,
 -- Table structure for table `registrations`
 --
 
+DROP TABLE IF EXISTS `registrations`;
 CREATE TABLE `registrations` (
   `registration_id` int UNSIGNED NOT NULL,
   `member_id` int UNSIGNED NOT NULL,
@@ -111,6 +117,7 @@ INSERT INTO `registrations` (`registration_id`, `member_id`, `event_id`, `regist
 -- Table structure for table `users`
 --
 
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `user_id` int UNSIGNED NOT NULL,
   `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -210,6 +217,7 @@ ALTER TABLE `registrations`
   ADD CONSTRAINT `fk_reg_event` FOREIGN KEY (`event_id`) REFERENCES `events` (`event_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_reg_member` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
+SET FOREIGN_KEY_CHECKS = 1;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
